@@ -1,0 +1,655 @@
+html,body,#root{
+width: 100%;
+  font-family: "Roboto", sans-serif;
+
+height: 100%;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+.home{
+  display: flex;
+justify-content: space-between;
+padding: 20px;
+}
+.left h1{
+font-size: 40px;
+font-weight: bold;
+margin-top: 15px;
+color: #ff9560;
+}
+.left p{
+font-size: 22px;
+
+color: #878787;
+margin-top: 10px;
+}
+.left button{
+  background-color: #ff9560;
+  margin-top: 10ox;
+  font-size: 18px;
+  color: white;
+transition: all  0.3 ease ;
+border: none;
+outline: none;
+
+}
+.left button:hover{
+background-color:#ff5500 ;
+}
+.error{
+  margin-top: 10px;
+  color: rgb(255, 123, 0);
+  font-size: 16px;
+  text-align: center;
+}
+
+.success {
+  color: green;          /* لون النص */
+  font-weight: bold;     /* خط عريض */
+  text-align: center;    /* تمركز النص */
+  margin-top: 15px;      /* مسافة من الأعلى */
+  font-size: 16px;       /* حجم الخط */
+}
+
+/* Navbar.css */
+/* الشريط الرئيسي */
+header {
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 2px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Navbar */
+.navbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: ltr;
+}
+
+/* الشعار */
+.logo img {
+  width: 60px;
+  height: 60px;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+/* قائمة الروابط */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  direction: rtl;
+}
+
+/* عناصر القائمة */
+.nav-links li {
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* الروابط */
+.nav-links li a {
+  text-decoration: none;
+  color: #333333;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* تأثير Hover */
+.nav-links li a:hover {
+  color: #ffffff;
+  background-color: #ff9560;
+  transform: scale(1.05);
+}
+
+/* أيقونة القائمة */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: #ff9560;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-icon:hover {
+  transform: scale(1.1);
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px; /* أسفل الشعار */
+    right: 0;
+    width: 100%;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-200%);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+
+  /* عندما تكون القائمة مفتوحة */
+  .nav-links.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-links li a {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+}
+
+/* زر سجل الدخول باللون الأزرق */
+.login-btn {
+  background-color: #7ebcff; 
+  
+
+  color: white;
+  border: none;
+  padding: 6px 14px; /* حجم صغير */
+  border-radius: 20px; /* حواف مدورة بالكامل */
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 123, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #0056b3; /* أزرق أغمق عند hover */
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.7);
+}
+
+
+
+/* الخلفية */
+.backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(3px);
+  padding: 20px;
+}
+
+/* المودال */
+.modal {
+  background: #fff0f5;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+  animation: slideRight 0.4s ease-out forwards;
+}
+
+/* أنيميشن دخول من اليمين */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* رأس المودال */
+.modal-header {
+  padding: 15px 20px;
+  background: #ff69b4;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  position: relative; /* للسماح للزر بالتموضع */
+}
+
+/* زر الإغلاق على اليسار */
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+  position: absolute;
+  left: 15px;   /* ثابت على اليسار */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.modal-title {
+  margin: 0;         /* إزالة أي هامش افتراضي */
+  text-align: right; /* للتوافق مع RTL */
+  font-size: 20px;   /* تأكد من حجم الخط */
+  font-weight: bold;  /* وزن الخط */
+  line-height: 1.2;  /* لتقليل المسافة الرأسية */
+}
+.modal-title {
+  margin: 0;          /* إزالة أي هامش افتراضي */
+  text-align: right;  /* محاذاة النص لليمين */
+  direction: rtl;     /* اتجاه النص من اليمين لليسار */
+}
+
+
+/* محتوى المودال */
+.modal-body {
+  padding: 20px;
+  font-size: 16px;
+  color: #333;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(2px);
+  direction: rtl;
+  text-align: right;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* الفوتر */
+.modal-footer {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(2px);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  direction: rtl;
+}
+
+/* الأزرار */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-secondary {
+  background: #d3d3d3;
+}
+
+.btn-secondary:hover {
+  background: #bfbfbf;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+
+
+
+
+.footer {
+  width: 100%;
+  background: #000; /* خلفية سوداء */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 50px;
+  font-family: "Cairo", sans-serif;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+/* الأقسام */
+.footer-left, .footer-center, .footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* توزيع النصوص حسب القسم */
+.footer-left { align-items: flex-start; }
+.footer-center { align-items: center; }
+.footer-right { align-items: flex-end; }
+
+/* نصوص مضيئة دائمًا باللون الأبيض */
+.shiny-text {
+  color: #fff; /* أبيض دائمًا */
+  font-size: 16px;
+  text-shadow:
+     0 0 5px #fff,
+     0 0 10px #fff,
+     0 0 15px #fff;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+/* عند Hover تتحول الإضاءة إلى برتقالي */
+.shiny-text:hover {
+  color: #ffa451;
+  text-shadow:
+     0 0 10px #ffa451,
+     0 0 20px #ffa451,
+     0 0 30px #ffa451,
+     0 0 40px #ffb86f;
+}
+
+/* أيقونات التواصل الاجتماعي */
+.social {
+  display: flex;
+  gap: 18px;
+}
+
+/* أيقونات مضيئة دائمًا باللون الأبيض */
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  
+  background: #fff; color: #ffa451; transform: scale(1.2); box-shadow: 0 0 15px #ffa451;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 0 8px #fff, 0 0 16px #fff; /* توهج أبيض دائم */
+  transition: all 0.3s ease;
+}
+
+/* عند Hover تتحول الإضاءة إلى برتقالي */
+.social a:hover {
+  background: #ffa451;
+  color: #000;
+  transform: scale(1.2);
+  box-shadow: 0 0 20px #ffa451, 0 0 35px #ffb86f; /* توهج برتقالي عند Hover */
+}
+
+/* Responsive للشاشات المتوسطة */
+@media (max-width: 1024px) {
+  .footer {
+    padding: 35px 30px;
+  }
+  .shiny-text { font-size: 15px; }
+  .social a { width: 40px; height: 40px; font-size: 16px; }
+}
+
+/* Responsive للشاشات الصغيرة مع الحفاظ على توزيع الأقسام */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: row; /* الحفاظ على التوزيع الأفقي */
+    justify-content: space-between; /* توزيع الأقسام مثل الكبيرة */
+    padding: 25px 20px;
+    flex-wrap: wrap; /* يسمح بالالتفاف إذا ضاقت الشاشة */
+  }
+  .footer-left, .footer-center, .footer-right {
+    width: auto; 
+    align-items: flex-start; 
+    margin: 0;
+  }
+  .social {
+    justify-content: flex-start; 
+  }
+  .shiny-text { font-size: 14px; }
+  .social a { width: 35px; height: 35px; font-size: 15px; }
+}
+
+
+
+.recipes_container {
+  padding: 2rem;
+  background: #fffaf0; /* خلفية عاجية هادئة */
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+}
+
+.recipes_container h2 {
+  text-align: center;
+  font-size: 38px;
+  color:#ff5500; /* بنفسجي هادئ */
+  margin-bottom: 40px;
+  font-weight: bold;
+}
+
+.cards_wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  direction: rtl;
+}
+
+/* كارت الوصفة */
+.recipe-card {
+  background: linear-gradient(145deg, #f0e6f6, #ffffff);
+  border-radius: 20px;
+  padding: 1rem 0.8rem;   /* تقليل المساحة الداخلية لتقليل طول الكارت */
+  border: 2px solid transparent;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  text-align: right;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* صورة الوصفة */
+.recipe-card img {
+  width: 100%;
+  aspect-ratio: 1.2;       /* تقليل ارتفاع الصورة لتصغير الكارت */
+  object-fit: cover;
+  border-radius: 15px;      
+  margin-bottom: 10px;      
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* نصوص داخل الكارت */
+.recipe-card h4 {
+  font-size: 20px;
+  margin-bottom: 4px;
+  color: black; 
+  font-weight: bold;
+}
+
+.recipe-card p {
+  font-size: 14px;
+  color: #5d4037;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.recipe-card p strong {
+  color:#ff5500;
+}
+
+/* أيقونة القلب */
+.heart-icon {
+  font-size: 20px;
+  color: #ff4081;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.heart-icon:hover {
+  transform: scale(1.3);
+  color: #f06292;
+}
+
+/* تعديل لتناسب الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .cards_wrapper {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.8rem;
+  }
+  
+  .recipe-card {
+    padding: 0.8rem;
+  }
+  
+  .recipe-card img {
+    aspect-ratio: 1;   /* مربع للشاشات الصغيرة */
+    border-radius: 12px;
+  }
+
+  .recipe-card h4 {
+    font-size: 16px;
+  }
+  .recipe-card p {
+    font-size: 12px;
+  }
+
+  .heart-icon {
+    font-size: 18px;
+  }
+}
+.icons {
+  display: flex;
+  gap: 10px;             /* المسافة بين الأيقونات */
+  align-items: center;   /* محاذاة عمودية */
+  margin-top: 6px;
+  padding: 10px;
+}
+
+.heart-icon {
+  font-size: 22px;
+  color: #ff4081;
+  cursor: pointer;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.heart-icon:hover {
+  color: #f06292;
+  transform: scale(1.3);
+}
+
+.action-icon {
+  font-size: 20px;
+  color: #02a2ff;
+  cursor: pointer;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.action-icon:hover {
+  color: #ff4081;
+  transform: scale(1.2);
+}
+
+/* للأجهزة الصغيرة */
+@media (max-width: 768px) {
+  .heart-icon, .action-icon {
+    font-size: 18px;
+  }
+}
+
+
+
+/* الحاوية العامة للنموذج */
+.input-form {
+  background-color: #fff8f0; /* خلفية فاتحة ودافئة */
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1); /* ظل خفيف وأعمق */
+  max-width: 600px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* جميع الحقول */
+.input-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #ffd6d6; /* حدود بلون وردي فاتح */
+  border-radius: 10px;
+  font-size: 16px;
+  resize: vertical; /* يسمح بتغيير الارتفاع فقط */
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+/* تأثير عند التركيز على الحقل */
+.input-form textarea:focus {
+  outline: none;
+  border-color: #ff6b81; /* لون أغمق عند التركيز */
+  box-shadow: 0 0 12px rgba(255,107,129,0.3);
+  transform: scale(1.02);
+}
+
+/* المسافة بين الحقول */
+.input-form textarea + textarea {
+  margin-top: 15px;
+}
+
+/* زر الإرسال */
+.input-form button {
+  margin-top: 20px;
+  padding: 14px;
+  background-color: #ff6b81;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 12px rgba(255,107,129,0.3);
+}
+
+.input-form button:hover {
+  background-color: #ff4c61;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(255,107,129,0.4);
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 480px) {
+  .input-form {
+    padding: 20px;
+    margin: 30px 15px;
+    border-radius: 12px;
+  }
+
+  .input-form textarea {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  .input-form button {
+    font-size: 14px;
+    padding: 12px;
+    width: 100%; /* ممتد بعرض كامل الشاشة */
+  }
+}
